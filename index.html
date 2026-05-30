@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agendamentos Bot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">ab</div>
+          <strong>agendabot</strong>
+        </div>
+
+        <nav class="nav" aria-label="Principal">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="icon home"></span>
+            Painel
+          </button>
+          <button class="nav-item" data-view="contacts">
+            <span class="icon users"></span>
+            Contatos
+          </button>
+          <button class="nav-item" data-view="campaigns">
+            <span class="icon bolt"></span>
+            Campanhas
+          </button>
+          <button class="nav-item" data-view="broadcasts">
+            <span class="icon share"></span>
+            Transmissão
+          </button>
+          <button class="nav-item" data-view="inbox">
+            <span class="icon chat"></span>
+            Inbox
+          </button>
+          <button class="nav-item" data-view="automation">
+            <span class="icon play"></span>
+            Automação
+          </button>
+          <button class="nav-item" data-view="flows">
+            <span class="icon flow"></span>
+            Fluxos de conversa
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="icon gear"></span>
+            Configurações
+          </button>
+        </nav>
+
+        <button class="workspace-card">
+          <span class="workspace-avatar">VN</span>
+          <span>
+            <strong>VNF Digital</strong>
+            <small>ID 6998</small>
+          </span>
+          <span class="chevron">›</span>
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="page-kicker">Operação</p>
+            <h1 id="page-title">Painel de Controle</h1>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-button" id="connect-button">Conectar WhatsApp</button>
+            <button class="help-button" aria-label="Ajuda">?</button>
+            <div class="user-avatar"></div>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard-view">
+          <div class="tabs">
+            <button class="tab active"><span class="icon chat"></span>Atendimento</button>
+            <button class="tab"><span class="icon trend"></span>CRM / Funil de Vendas</button>
+            <button class="tab"><span class="icon doc"></span>Propostas</button>
+            <button class="tab"><span class="icon check"></span>Tarefas</button>
+          </div>
+
+          <div class="filter-band">
+            <label for="sector-filter"><span class="icon filter"></span>Setor</label>
+            <select id="sector-filter">
+              <option>Todos</option>
+              <option>Comercial</option>
+              <option>Suporte</option>
+              <option>Agendamentos</option>
+            </select>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-icon blue"><span class="icon chat"></span></span>
+              <p>Atendimentos</p>
+              <strong>1.100</strong>
+              <small>no período</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon green"><span class="icon messages"></span></span>
+              <p>Mensagens</p>
+              <strong>14.735</strong>
+              <small>12.598 env. / 2.137 rec.</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon amber"><span class="icon clock"></span></span>
+              <p>TMPR</p>
+              <strong>92.9 min</strong>
+              <small>tempo médio 1ª resposta</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon violet"><span class="icon pulse"></span></span>
+              <p>Taxa de Resposta</p>
+              <strong>589.5%</strong>
+              <small>msgs enviadas/recebidas</small>
+            </article>
+          </div>
+
+          <div class="chart-grid">
+            <article class="panel">
+              <header class="panel-title"><span class="icon bars"></span>Volume Diário</header>
+              <div class="line-chart" id="daily-chart"></div>
+            </article>
+            <article class="panel">
+              <header class="panel-title"><span class="icon clock"></span>Mensagens por Horário</header>
+              <div class="bar-chart" id="hour-chart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="flows-view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Fluxos de conversa</h2>
+              <p>Organize pastas, fluxos padrões e automações publicadas.</p>
+            </div>
+            <div class="button-row">
+              <button class="primary-light" id="new-folder">Criar Pasta +</button>
+              <button class="primary-button" id="new-flow">Criar Novo Fluxo +</button>
+            </div>
+          </div>
+
+          <div class="default-flow-band">
+            <h3>Fluxos Padrões Básicos <span>⌄</span></h3>
+            <div class="default-flow-grid">
+              <button data-template="welcome">Fluxo de boas vindas</button>
+              <button data-template="default">Fluxo de resposta padrão</button>
+              <button data-template="media">Fluxo padrão para mídia</button>
+              <button data-template="after">Fluxo Pós-Atendimento</button>
+            </div>
+          </div>
+
+          <div class="folder-header">
+            <h3>Todos os Fluxos</h3>
+            <label class="search-box">
+              <input id="flow-search" type="search" placeholder="Busca" />
+              <span class="icon search"></span>
+            </label>
+          </div>
+
+          <div class="folder-grid" id="folder-grid"></div>
+
+          <div class="table-card">
+            <div class="table-row table-head">
+              <span><input type="checkbox" /></span>
+              <span>Nome</span>
+              <span>Conexões</span>
+              <span>Execuções</span>
+              <span>CTR, %</span>
+              <span>Última alteração</span>
+              <span></span>
+            </div>
+            <div id="flow-table"></div>
+          </div>
+        </section>
+
+        <section class="view" id="builder-view">
+          <div class="builder-shell">
+            <aside class="builder-palette">
+              <div class="builder-heading">
+                <button class="icon-button" id="back-to-flows" aria-label="Voltar">‹</button>
+                <div>
+                  <h2 id="builder-title">Fluxo de boas vindas</h2>
+                  <p>Rascunho salvo automaticamente</p>
+                </div>
+              </div>
+              <button class="block-type" data-block="message"><span class="icon chat"></span>Mensagem</button>
+              <button class="block-type" data-block="question"><span class="icon messages"></span>Pergunta</button>
+              <button class="block-type" data-block="condition"><span class="icon branch"></span>Condição</button>
+              <button class="block-type" data-block="delay"><span class="icon clock"></span>Delay</button>
+              <button class="block-type" data-block="webhook"><span class="icon link"></span>API/Webhook</button>
+              <button class="block-type" data-block="human"><span class="icon users"></span>Humano</button>
+              <button class="block-type" data-block="end"><span class="icon check"></span>Encerrar</button>
+            </aside>
+
+            <section class="canvas-wrap">
+              <div class="canvas-top">
+                <div>
+                  <strong>Construtor visual</strong>
+                  <small>Arraste os blocos e conecte a jornada do cliente.</small>
+                </div>
+                <div class="button-row">
+                  <button class="ghost-button" id="simulate-flow">Simular</button>
+                  <button class="primary-button" id="publish-flow">Publicar</button>
+                </div>
+              </div>
+              <div class="flow-canvas" id="flow-canvas">
+                <svg class="connections" id="connections" aria-hidden="true"></svg>
+              </div>
+            </section>
+
+            <aside class="properties-panel">
+              <h3>Propriedades</h3>
+              <div id="properties-content"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="inbox-view">
+          <div class="inbox-shell">
+            <aside class="conversation-list">
+              <div class="inbox-toolbar">
+                <h2>Inbox</h2>
+                <button class="icon-button" aria-label="Novo atendimento">+</button>
+              </div>
+              <label class="search-box compact">
+                <input type="search" placeholder="Buscar conversa" />
+                <span class="icon search"></span>
+              </label>
+              <div id="conversation-list"></div>
+            </aside>
+
+            <section class="chat-panel">
+              <header class="chat-header">
+                <div>
+                  <strong id="chat-name">Mariana Costa</strong>
+                  <small id="chat-subtitle">Comercial · aguardando retorno</small>
+                </div>
+                <div class="button-row">
+                  <button class="ghost-button">Transferir</button>
+                  <button class="primary-button">Assumir</button>
+                </div>
+              </header>
+              <div class="messages-panel" id="messages-panel"></div>
+              <form class="composer" id="composer">
+                <button type="button" class="icon-button" aria-label="Anexar">+</button>
+                <input id="message-input" placeholder="Escreva uma resposta" autocomplete="off" />
+                <button class="primary-button" type="submit">Enviar</button>
+              </form>
+            </section>
+
+            <aside class="contact-panel">
+              <h3>Contato</h3>
+              <div class="contact-avatar">MC</div>
+              <strong>Mariana Costa</strong>
+              <small>+55 11 91234-5678</small>
+              <div class="tag-list">
+                <span>lead quente</span>
+                <span>agendamento</span>
+              </div>
+              <dl>
+                <dt>Origem</dt>
+                <dd>Campanha Instagram</dd>
+                <dt>Responsável</dt>
+                <dd>Ana Paula</dd>
+                <dt>Última interação</dt>
+                <dd>Hoje, 09:18</dd>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="automation-view">
+          <div class="empty-state">
+            <h2>Automação</h2>
+            <p>Gatilhos, regras globais, tags e execução de fluxos serão configurados aqui.</p>
+          </div>
+        </section>
+
+        <section class="view" id="contacts-view">
+          <div class="empty-state">
+            <h2>Contatos</h2>
+            <p>Base de contatos com tags, campos personalizados, histórico e opt-in.</p>
+          </div>
+        </section>
+
+        <section class="view" id="campaigns-view">
+          <div class="empty-state">
+            <h2>Campanhas</h2>
+            <p>Envios segmentados, templates oficiais e acompanhamento de entrega.</p>
+          </div>
+        </section>
+
+        <section class="view" id="broadcasts-view">
+          <div class="empty-state">
+            <h2>Transmissão</h2>
+            <p>Disparos em massa com filas, limites, tags e relatórios.</p>
+          </div>
+        </section>
+
+        <section class="view" id="settings-view">
+          <div class="settings-grid">
+            <article class="panel">
+              <header class="panel-title">WhatsApp oficial</header>
+              <label>Phone Number ID<input value="123456789012345" /></label>
+              <label>WABA ID<input value="998877665544" /></label>
+              <label>Webhook Verify Token<input value="agendabot_verify" /></label>
+              <button class="primary-button">Salvar conexão oficial</button>
+            </article>
+            <article class="panel">
+              <header class="panel-title">WhatsApp não oficial</header>
+              <div class="qr-box">QR</div>
+              <p>Conector isolado para sessão via WhatsApp Web, com monitoramento de queda e reconexão.</p>
+              <button class="ghost-button">Gerar QR Code</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <header>
+          <h2 id="modal-title">Nova pasta</h2>
+          <button class="icon-button" id="close-modal" aria-label="Fechar">×</button>
+        </header>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
